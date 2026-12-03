@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тихий рейс — авто из Китая, Кореи и Японии под ключ</title>
+<meta name="description" content="Привезём автомобиль из Китая, Кореи или Японии по договору. Цена под ключ до оплаты, оплата по этапам на расчётный счёт.">
+<!-- Демо: не индексировать. На сайте клиента удалить строку ниже -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14212b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тихий рейс — авто из Китая, Кореи и Японии под ключ">
+<meta property="og:description" content="Цена под ключ в договоре до оплаты. Оплата по этапам на расчётный счёт.">
+<meta property="og:image" content="img/hero-suv-1280.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dela-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geologica-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-suv-800.webp" imagesrcset="img/hero-suv-800.webp 800w, img/hero-suv-1280.webp 1280w, img/hero-suv-1920.webp 1920w" imagesizes="(max-width: 1000px) 100vw, 42vw" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/config.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/motion.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" data-bind="logo">Тихий рейс</a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#raschet">Расчёт</a>
+      <a href="#avto">Авто</a>
+      <a href="#sdelka">Сделка</a>
+      <a href="#garantii">Гарантии</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <a class="nav__phone" data-bind="phone" data-goal="click_phone" href="#">+7 900 000-00-00</a>
+    <a class="btn btn--small" href="#zayavka">Оставить заявку</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title" class="hero__title m-enter" data-bind="hero.title">Привезём автомобиль из&nbsp;Китая, Кореи и&nbsp;Японии по&nbsp;договору</h1>
+        <p class="hero__lead m-enter" data-bind="hero.lead">Цену под ключ записываем в&nbsp;договор до&nbsp;первого платежа. Платите частями и&nbsp;только на&nbsp;расчётный счёт компании.</p>
+        <div class="hero__actions m-enter">
+          <a class="btn" href="#raschet" data-goal="hero_calc">Рассчитать под ключ</a>
+          <a class="btn btn--ghost" href="#zayavka" data-goal="hero_lead">Подобрать автомобиль</a>
+        </div>
+        <dl class="hero__facts m-enter" data-list="hero.facts"><div><dt>3&nbsp;платежа</dt><dd>задаток, выкуп, выдача</dd></div><div><dt>от&nbsp;25&nbsp;дней</dt><dd>от&nbsp;заказа до&nbsp;выдачи</dd></div><div><dt>0&nbsp;₽</dt><dd>за&nbsp;подбор и&nbsp;расчёт</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <img id="hero-img" src="img/hero-suv-800.webp" srcset="img/hero-suv-800.webp 800w, img/hero-suv-1280.webp 1280w, img/hero-suv-1920.webp 1920w" sizes="(max-width: 1000px) 100vw, 42vw" width="1920" height="984" alt="Тёмный семиместный кроссовер на городской улице" fetchpriority="high" decoding="async">
+        <span class="demo-tag" data-demo>фото для примера</span>
+        <ol class="route" data-list="hero.route" aria-label="Маршрут автомобиля"><li>Порт отправки</li><li>Владивосток</li><li>Новосибирск</li></ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec calc-sec" id="raschet" aria-labelledby="calc-title">
+    <div class="wrap calc">
+      <div class="calc__head">
+        <h2 id="calc-title" class="h2">Сколько стоит под ключ</h2>
+        <p class="calc__sub">Введите цену машины у продавца. Посчитаем пошлину, утильсбор, доставку и наши услуги.</p>
+      </div>
+      <form class="calc__form" id="calc-form" novalidate>
+        <fieldset class="seg" id="calc-country">
+          <legend>Откуда везём</legend>
+        </fieldset>
+        <label class="field">
+          <span class="field__label">Цена у продавца, <span id="calc-cur">юани</span></span>
+          <input class="field__input" id="calc-price" inputmode="numeric" autocomplete="off" value="180 000">
+        </label>
+        <fieldset class="seg" id="calc-age">
+          <legend>Возраст автомобиля</legend>
+          <label><input type="radio" name="age" value="u3"><span>до 3 лет</span></label>
+          <label><input type="radio" name="age" value="3to5" checked><span>3–5 лет</span></label>
+          <label><input type="radio" name="age" value="o5"><span>старше 5</span></label>
+        </fieldset>
+        <div class="calc__row">
+          <label class="field">
+            <span class="field__label">Объём двигателя, см³</span>
+            <input class="field__input" id="calc-cc" inputmode="numeric" autocomplete="off" value="1 500">
+          </label>
+          <label class="field">
+            <span class="field__label">Мощность, л.&nbsp;с.</span>
+            <input class="field__input" id="calc-hp" inputmode="numeric" autocomplete="off" value="150">
+          </label>
+        </div>
+        <p class="calc__hint">Бензин, дизель или гибрид. Электромобили считаем отдельно — напишите нам.</p>
+      </form>
+      <div class="bill" id="calc-bill" aria-live="polite">
+        <h3 class="bill__title">Предварительный расчёт</h3>
+        <dl class="bill__rows" id="calc-rows"></dl>
+        <div class="bill__total">
+          <span>Итого под ключ <span data-bind="city.in"></span></span>
+          <strong id="calc-total">—</strong>
+        </div>
+        <p class="bill__note" id="calc-note"></p>
+        <a class="btn btn--wide" href="#zayavka" id="calc-send" data-goal="calc_send">Отправить расчёт менеджеру</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="avto" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="cat__head">
+        <h2 id="cat-title" class="h2" data-bind="catalog.title">Что мы уже привезли</h2>
+        <div class="chips" id="cat-filter" role="group" aria-label="Страна"></div>
+      </div>
+      <ul class="cards" id="cat-list"></ul>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="sdelka" aria-labelledby="proc-title">
+    <div class="wrap proc">
+      <div class="proc__aside">
+        <h2 id="proc-title" class="h2" data-bind="process.title">Как проходит сделка</h2>
+        <p class="proc__lead" data-bind="process.lead"></p>
+        <a class="btn btn--light" href="#garantii">Посмотреть реквизиты</a>
+      </div>
+      <ol class="steps" id="proc-steps">
+        <li class="steps__line" aria-hidden="true"><span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="garantii" aria-labelledby="trust-title">
+    <div class="wrap trust">
+      <h2 id="trust-title" class="h2 trust__title" data-bind="trust.title">Проверьте нас до оплаты</h2>
+      <p class="trust__lead" data-bind="trust.lead"></p>
+      <div class="doc">
+        <p class="doc__name" data-bind="brand.legalName"></p>
+        <dl class="doc__rows" id="legal-rows"></dl>
+        <div class="doc__actions">
+          <a class="btn btn--ghost" id="egrul-link" href="https://egrul.nalog.ru/" target="_blank" rel="noopener">Проверить в ЕГРЮЛ</a>
+          <a class="btn" id="contract-link" href="#zayavka" data-goal="contract">Получить образец договора</a>
+        </div>
+      </div>
+      <div class="trust__side">
+        <h3 class="h3">Что записано в договоре</h3>
+        <ul class="ticks" id="contract-points"></ul>
+        <figure class="trust__img">
+          <img id="trust-img" src="img/keys-640.webp" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="otzyvy" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="rev__head">
+        <h2 id="rev-title" class="h2" data-bind="reviews.title">Отзывы клиентов</h2>
+        <p class="rev__rating" id="rev-rating" hidden></p>
+      </div>
+      <ul class="reviews" id="rev-list"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="voprosy" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <div class="faq__aside">
+        <h2 id="faq-title" class="h2" data-bind="faq.title">Частые вопросы</h2>
+        <p class="faq__contact">Не нашли ответ? Позвоните: <a data-bind="phone" data-goal="click_phone" href="#"></a></p>
+      </div>
+      <div class="faq__list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="sec lead-sec" id="zayavka" aria-labelledby="lead-title">
+    <div class="lead-sec__bg" aria-hidden="true">
+      <img src="img/ship-800.webp" srcset="img/ship-800.webp 800w, img/ship-1280.webp 1280w, img/ship-1920.webp 1920w" sizes="100vw" width="1920" height="600" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="wrap lead">
+      <div class="lead__text">
+        <h2 id="lead-title" class="h2" data-bind="lead.title">Расскажите, какую машину ищете</h2>
+        <p data-bind="lead.text"></p>
+        <ul class="lead__contacts" id="lead-contacts"></ul>
+      </div>
+      <form class="lead__form" id="lead-form" novalidate>
+        <label class="field">
+          <span class="field__label">Как к вам обращаться</span>
+          <input class="field__input" name="name" autocomplete="given-name" required>
+          <span class="field__err">Напишите имя</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Телефон</span>
+          <input class="field__input" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+          <span class="field__err">Проверьте номер: нужно 10–11 цифр</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Какая машина и бюджет</span>
+          <input class="field__input" name="car" autocomplete="off" placeholder="Например, кроссовер до 3 млн">
+        </label>
+        <fieldset class="seg seg--wrap" id="lead-channel">
+          <legend>Куда ответить</legend>
+        </fieldset>
+        <label class="check">
+          <input type="checkbox" name="consent" required>
+          <span>Даю <a href="consent.html" target="_blank">согласие на обработку персональных данных</a> по <a href="privacy.html" target="_blank">политике</a></span>
+        </label>
+        <span class="field__err field__err--consent">Без согласия мы не можем принять заявку</span>
+        <button class="btn btn--wide" type="submit">Отправить заявку</button>
+        <p class="lead__after" id="lead-after" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="logo logo--foot" data-bind="logo">Тихий рейс</p>
+      <p class="foot__muted" data-bind="brand.tagline"></p>
+    </div>
+    <dl class="foot__req" id="foot-req"></dl>
+    <ul class="foot__links">
+      <li><a href="privacy.html">Политика обработки персональных данных</a></li>
+      <li><a href="consent.html">Согласие на обработку персональных данных</a></li>
+      <li><button type="button" class="linkbtn" id="cookie-open">Настройки куки (cookie)</button></li>
+    </ul>
+  </div>
+  <div class="wrap foot__credits" data-bind="footer.credits"></div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn" href="#raschet">Рассчитать</a>
+  <a class="btn btn--ghost" href="#zayavka">Написать</a>
+</div>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Куки (cookie)" hidden>
+  <p>Мы используем куки (cookie) и Яндекс Метрику, чтобы понимать, как работает сайт. Подробнее — в <a href="privacy.html">политике</a>.</p>
+  <div class="cookie__btns">
+    <button class="btn btn--small" type="button" data-cookie="all">Принять</button>
+    <button class="btn btn--small btn--ghost" type="button" data-cookie="min">Только необходимые</button>
+  </div>
+</div>
+
+<p class="demo-badge" data-demo>ДЕМО</p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

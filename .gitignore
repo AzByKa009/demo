@@ -1,0 +1,4 @@
+_shots/
+**/_shots/
+*.json
+!**/package.json
