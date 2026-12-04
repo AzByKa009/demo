@@ -1,4 +1,9 @@
 _shots/
 **/_shots/
+_gen/
+**/_gen/
+_backup-before-critic/
+_backup-before-gen/
+**/_backup-*/
 *.json
 !**/package.json
