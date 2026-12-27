@@ -1,0 +1,11 @@
+export const $ = s => document.querySelector(s);
+export const hh = h => String(h % 24).padStart(2, '0') + ':00';
+export const clock = m => { m = (m + 1440) % 1440; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+export const rub = n => n.toLocaleString('ru-RU') + '\u00a0₽';
+export const many = (n, a, b, c) => `${n}\u00a0${n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c}`;
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+export const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+export const wd = d => new Date(d + 'T00:00:00Z').getUTCDay();
+export const dayName = (d, today) => { const n = (Date.parse(d) - Date.parse(today)) / 864e5; return n === 0 ? 'сегодня' : n === 1 ? 'завтра' : `${+d.slice(8)}\u00a0${MON[+d.slice(5, 7) - 1]}`; };
+export const up = s => s[0].toUpperCase() + s.slice(1);
+export const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
